@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+models/
+tools/
+out/
+build/
+*.zip
+video/public/lines/
+video/public/mix.wav
+__pycache__/
