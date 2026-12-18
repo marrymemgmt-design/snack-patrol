@@ -12,18 +12,19 @@ from script import SCENES  # noqa: E402
 
 # voice, speed, pitch ratio, gain
 VOICES = {
-    "marco":  ("am_fenrir", 1.02, 1.10, 1.0),
-    "brocco": ("am_puck",   1.12, 1.22, 1.0),
-    "poppy":  ("af_nova",   1.15, 1.30, 1.0),
-    "lord":   ("bm_george", 0.95, 0.88, 1.0),
-    "crumb1": ("am_echo",   1.15, 1.65, 0.9),
-    "crumb2": ("am_liam",   1.15, 1.75, 0.9),
-    "crumb3": ("am_puck",   1.15, 1.85, 0.9),
-    "mayor":  ("bm_lewis",  0.98, 0.95, 1.0),
-    "granny": ("bf_alice",  0.88, 1.05, 1.0),
-    "chill":  ("am_onyx",   0.70, 0.92, 1.0),
-    "eggs":   ("af_bella",  1.2,  1.35, 1.0),
-    "grape":  ("af_jessica", 1.1, 1.4, 1.0),
+    "marco":  ("am_fenrir",  1.10, 1.0, 1.0),
+    "brocco": ("am_puck",    1.14, 1.0, 1.0),
+    "poppy":  ("af_heart",   1.20, 1.0, 1.0),
+    "lord":   ("bm_george",  1.02, 1.0, 1.0),
+    "crumb1": ("am_echo",    1.22, 1.08, 0.9),
+    "crumb2": ("am_santa",   1.22, 1.08, 0.9),
+    "crumb3": ("am_liam",    1.25, 1.08, 0.9),
+    "mayor":  ("bm_fable",   1.02, 1.0, 1.0),
+    "granny": ("bf_emma",    0.95, 1.0, 1.0),
+    "chill":  ("am_onyx",    0.82, 1.0, 1.0),
+    "eggs":   ("af_sky",     1.20, 1.0, 1.0),
+    "grape":  ("af_jessica", 1.15, 1.0, 1.0),
+    "crowd":  ("am_michael", 1.05, 1.0, 0.8),
 }
 
 LINES_DIR = os.path.join(ROOT, "build", "lines")
@@ -46,12 +47,12 @@ def main():
             cues = os.path.join(LINES_DIR, key + ".json")
             if not os.path.exists(wav):
                 text = b["text"]
-                if b["char"] == "eggs":
-                    # several overlapping egg voices
+                if b["char"] == "crowd":
+                    # a little crowd: several voices slightly offset
                     parts = []
-                    for v, p in [("af_bella", 1.35), ("af_sky", 1.5), ("am_puck", 1.6)]:
+                    for v in ["am_michael", "af_bella", "af_nicole", "am_adam", "af_sarah"]:
                         s, sr = k.create(text, voice=v, speed=speed, lang="en-us")
-                        parts.append(pitch_shift(s, sr, p))
+                        parts.append(s)
                     m = max(len(p) for p in parts)
                     mix = np.zeros(m + 4000)
                     for i, p in enumerate(parts):

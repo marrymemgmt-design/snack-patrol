@@ -84,9 +84,9 @@ export function camAt(scene: Scene, frame: number): Cam {
 export function mouthAt(scene: Scene, frame: number, char: string): string | null {
   for (const b of scene.beats) {
     if (b.type !== "line" || b.f0 > frame || frame >= b.f1) continue;
-    const speakers = b.char === "crumb1" && b.text?.startsWith("Yes, my Lordship") ? ["crumb1", "crumb2", "crumb3"]
+    const speakers = b.char === "crumb1" && b.text?.startsWith("Mwa ha ha!") ? ["crumb1", "crumb2", "crumb3"]
       : b.char === "crumb1" && b.text?.startsWith("Happy Wednesday") ? ["crumb1", "crumb2", "crumb3"]
-      : b.char === "marco" && b.text?.startsWith("Happy Forgot") ? ["marco", "poppy", "brocco"]
+      : b.char === "marco" && b.text?.startsWith("Surprise!") ? ["marco", "poppy", "brocco"]
       : b.char === "marco" && b.text === "DOOR!" ? ["marco", "poppy", "brocco"]
       : b.char === "brocco" && b.text === "DOOR!" ? ["marco", "poppy", "brocco"]
       : [b.char];

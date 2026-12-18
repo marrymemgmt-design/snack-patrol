@@ -37,7 +37,13 @@ def raw_total():
     return tot
 
 
+BUMPER = 1.35
+
+
 def main():
+    for sc in SCENES:
+        if sc.get("bumper"):
+            sc["beats"].insert(0, dict(type="act", dur=BUMPER, sfx="whoosh", fx="bumper", cam=None, t=0.3, pow=None, chars={}))
     tot = raw_total()
     print(f"raw length: {tot:.1f}s")
     extra = TARGET - tot
@@ -70,12 +76,12 @@ def main():
                 beats.append(dict(type="line", char=b["char"], text=b["text"], f0=f0, f1=f1,
                                   audio0=f0 + round(b["pre"] * FPS), key=b["key"],
                                   cues=[[c["start"], c["end"], c["value"]] for c in cues],
-                                  chars=b["chars"], sfx=b["sfx"], fx=b["fx"], cam=b["cam"], t=0.35))
+                                  chars=b["chars"], sfx=b["sfx"], fx=b["fx"], cam=b["cam"], t=0.3))
             else:
                 f0 = frame
                 f1 = round((frame / FPS + b["dur"]) * FPS)
                 beats.append(dict(type="act", f0=f0, f1=f1, chars=b["chars"], sfx=b["sfx"], fx=b["fx"],
-                                  cam=b["cam"], t=b["t"]))
+                                  cam=b["cam"], t=b["t"], pow=b.get("pow")))
             frame = f1
         out_scenes.append(dict(id=sc["id"], bg=sc["bg"], light=sc["light"], cast=sc["cast"], cam=sc["cam"],
                                music=sc["music"], f0=start, f1=frame, beats=beats))

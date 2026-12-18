@@ -83,6 +83,14 @@ def sfx(name):
         return sweep(900, 300, 0.09, "sine") * 0.8 + noise(0.03, 0.01) * 0.3
     if n == "pop_big":
         return sweep(1200, 180, 0.25, "sine") + noise(0.08, 0.03) * 0.5
+    if n == "fanfare":
+        parts = [tone(f, d, "square", r=0.1) * 0.45 for f, d in ((523, 0.14), (659, 0.14), (784, 0.14), (1047, 0.5))]
+        return np.concatenate(parts)
+    if n == "roll":
+        t = t_(1.0)
+        return noise(1.0, 0.3, a=0.1, color="low") * 0.6 * (0.7 + 0.3 * np.sin(2 * np.pi * 14 * t))
+    if n == "thunder":
+        return noise(1.6, 1.1, a=0.01, color="low") * 1.0 + noise(0.25, 0.2) * 0.4
     if n in ("boing", "boing_soft"):
         t = t_(0.45)
         f = 220 + 160 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 5)
